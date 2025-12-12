@@ -21,11 +21,35 @@ Before running the app, ensure you have the following installed:
 
 1. **Clone the repository**:
 ```bash
-git clone --recurse-submodules https://github.com/TIC-13/rag-chat
-cd rag-chat
+git clone git@github.com:TIC-13/luxai-vlm-chat.git
+cd luxai-vlm-chat/android
+git clone git@github.com:TIC-13/rag-android.git
 ```
 
 2. **Install dependencies**:
+
+Node instalation
+```bash
+sudo apt update
+# Download and install nvm:
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+# in lieu of restarting the shell
+\. "$HOME/.nvm/nvm.sh"
+# Download and install Node.js:
+nvm install 22
+# Verify the Node.js version:
+node -v # Should print "v22.21.1".
+# Verify npm version:
+npm -v # Should print "10.9.4".
+```
+
+Yarn install
+```bash
+npm install --global yarn
+yarn --version
+```
+
+Package instalation
 ```bash
 yarn 
 ```
@@ -35,6 +59,31 @@ yarn
 ### Android 
 
 1. **Build and run the app**:
+
+Install the adb for device listing
+```bash
+sudo apt install adb
+```
+
+Next, you have to enable Developer Options on your smartphone and turn on USB debugging.
+
+Check for mobile devices with adb listing
+```bash
+adb devices
+```
+
+Setting the Android SDK right path and enabling the gradlew file permission:
+```bash
+echo 'export ANDROID_HOME=$HOME/Android/Sdk' >> ~/.bashrc
+echo 'export PATH=$PATH:$ANDROID_HOME/emulator' >> ~/.bashrc
+echo 'export PATH=$PATH:$ANDROID_HOME/tools' >> ~/.bashrc
+echo 'export PATH=$PATH:$ANDROID_HOME/tools/bin' >> ~/.bashrc
+echo 'export PATH=$PATH:$ANDROID_HOME/platform-tools' >> ~/.bashrc
+source ~/.bashrc
+chmod +x android/gradlew
+```
+
+Code markdown
 ```bash
 yarn expo run:android
 ```
@@ -72,7 +121,7 @@ You can also build the app using Android Studio:
 
 The app automatically downloads required AI models at runtime. No additional configuration is needed for the AI features.
 
-You can switch the LLM and RAG files, including the database, by editing constants like `MODEL_LINK`, `MODEL_NAME` `RAG_MODEL_LINK` and `RAG_MODEL_NAME` on `constants/Files.ts`
+You can switch the LLM and RAG files, including the database, by editing constants like `MODEL_LINK`, `MODEL_NAME` `RAG_MODEL_LINK` and `RAG_MODEL_NAME` on `./constants/Files.ts`
 
 ## Hosting the backend
 
